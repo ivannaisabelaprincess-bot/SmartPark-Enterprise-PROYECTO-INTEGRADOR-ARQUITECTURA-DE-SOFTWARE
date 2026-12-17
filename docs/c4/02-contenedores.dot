@@ -1,0 +1,28 @@
+digraph Contenedores {
+  graph [bgcolor="#f6f8fc", fontname="Arial", fontsize=18, fontcolor="#17324d", labelloc=t, pad="0.35", nodesep=0.55, ranksep=0.8, splines=polyline];
+  node [shape=box, style="rounded,filled", fillcolor="#e1effa", color="#35678c", fontname="Arial", fontsize=12, fontcolor="#142d45", margin="0.22,0.14", penwidth=1.4];
+  edge [fontname="Arial", fontsize=10, color="#49647a", fontcolor="#29475f", arrowsize=0.8];
+  rankdir=LR;
+  label="C4 · Nivel 2: Contenedores\nSmartPark Enterprise";
+
+  conductor [label="Conductor\nPersona", fillcolor="#173f67", fontcolor="white"];
+  administrador [label="Operador / Administrador\nPersona", fillcolor="#173f67", fontcolor="white"];
+
+  subgraph cluster_smartpark {
+    label="Límite del sistema: SmartPark Enterprise";
+    color="#6491ae";
+    style=rounded;
+
+    api [label="API SmartPark\nContenedor · Node.js, TypeScript y Express 5\nMonolito modular en Arquitectura Hexagonal", fillcolor="#147c83", fontcolor="white"];
+    postgres [label="Base de datos PostgreSQL\nContenedor · smartpark_db\nBloqueo FOR UPDATE y auditoría\n(STORAGE_DRIVER=postgres)", shape=cylinder, fillcolor="#ffebce", color="#b46a18"];
+    memoria [label="Almacén en Memoria\nRepositorios InMemory + datos sintéticos (R-03)\n(STORAGE_DRIVER=memory · por defecto)", shape=cylinder, fillcolor="#e1effa", color="#35678c"];
+  }
+
+  rabbitmq [label="Broker · RabbitMQ\nSistema externo previsto (QA-03)\nEventos de dominio asíncronos", fillcolor="#eef3f8", color="#6491ae"];
+
+  conductor -> api [label="Consulta disponibilidad y reserva\nHTTP / JSON"];
+  administrador -> api [label="Consulta reservas y plazas\nHTTP / JSON"];
+  api -> postgres [label="Lee y escribe con FOR UPDATE\nSQL / pg (modo postgres)"];
+  api -> memoria [label="Lee y escribe en RAM\nModo desarrollo y Vitest", style=dashed];
+  api -> rabbitmq [label="Publica Reserva_Realizada\n(Iteración 2 · Outbox)", style=dashed];
+}

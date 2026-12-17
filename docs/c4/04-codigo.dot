@@ -1,0 +1,40 @@
+digraph Codigo {
+  graph [bgcolor="#f6f8fc", fontname="Arial", fontsize=18, fontcolor="#17324d", labelloc=t, pad="0.4", nodesep=0.48, ranksep=0.85, splines=polyline];
+  node [shape=box, style="rounded,filled", fillcolor="#e1effa", color="#35678c", fontname="Arial", fontsize=11, fontcolor="#142d45", margin="0.18,0.12", penwidth=1.4];
+  edge [fontname="Arial", fontsize=9.5, color="#49647a", fontcolor="#29475f", arrowsize=0.8];
+  rankdir=LR;
+  label="C4 · Nivel 4: Código del caso de uso CU-01 (Crear Reserva)\nClases, puertos TypeScript e inversión de dependencias";
+
+  subgraph cluster_cu01 {
+    label="src/ · Módulo Core de Reservas y Disponibilidad (CU-01)";
+    color="#6491ae";
+    style=rounded;
+    margin=24;
+
+    controller [label="ReservationController\nsrc/adapters/in/http/ReservationController.ts\n+ create(req, res) · + list(req, res)\n+ listSpots(req, res)"];
+    port_in [label="«puerto de entrada»\nCreateReservationPort\nsrc/application/ports/in/CreateReservationPort.ts\n+ execute(input): Promise<CreateReservationResult>", fillcolor="#ffebce", color="#b46a18"];
+    usecase [label="CreateReservationUseCase\nsrc/application/use-cases/CreateReservationUseCase.ts\n+ execute(input)\n- validateInput(input)", fillcolor="#147c83", fontcolor="white"];
+    app_err [label="InvalidCreateReservationInputError\nsrc/application/errors/", fillcolor="#ffebce", color="#b46a18"];
+    ports_out [label="«puertos de salida»\nReservationRepositoryPort · ParkingSpotRepositoryPort\nClockPort · ReservationIdGeneratorPort · DomainEventPublisherPort\nsrc/application/ports/out/", fillcolor="#ffebce", color="#b46a18"];
+    domain_res [label="Dominio · Reservas, Plazas y Auditoría\nsrc/domain/reservation.ts · parkingSpot.ts · audit.ts\n+ buildReservation() · + hasTimeOverlap()\n+ buildInitialAudit() · ReservationOverlapError", fillcolor="#d9f7be", color="#389e0d", fontcolor="#135200"];
+    adp_mem [label="InMemoryReservationRepository\nInMemoryParkingSpotRepository\nInMemoryDomainEventPublisher\nsrc/adapters/out/memory/"];
+    adp_pg [label="PostgresReservationRepository (FOR UPDATE)\nPostgresParkingSpotRepository\nsrc/adapters/out/postgres/"];
+    adp_sys [label="CryptoReservationIdGenerator · SystemClock\nsrc/adapters/out/system/"];
+
+    controller -> port_in [label="depende de interfaz", style=dashed];
+    controller -> app_err [label="mapea 400"];
+    controller -> domain_res [label="mapea 400 / 404 / 409"];
+
+    usecase -> port_in [label="implements", style=dashed];
+    usecase -> app_err [label="lanza error"];
+    usecase -> domain_res [label="invoca buildReservation\ny hasTimeOverlap"];
+    usecase -> ports_out [label="usa puertos", style=dashed];
+
+    adp_mem -> ports_out [label="implements", style=dashed];
+    adp_pg -> ports_out [label="implements", style=dashed];
+    adp_sys -> ports_out [label="implements", style=dashed];
+
+    adp_mem -> domain_res [label="usa hasTimeOverlap"];
+    adp_pg -> domain_res [label="lanza ReservationOverlapError"];
+  }
+}

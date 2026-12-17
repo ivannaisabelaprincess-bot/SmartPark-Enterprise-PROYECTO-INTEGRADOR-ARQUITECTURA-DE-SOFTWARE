@@ -102,6 +102,7 @@ npm run architecture:graph # Genera docs/dependency-graph.dot
   - [ADR-002: Estrategia de concurrencia en reservas](docs/adr/ADR-002-estrategia-concurrencia-reservas.md)
   - [ADR-003: Desacoplamiento de eventos y auditoría obligatoria](docs/adr/ADR-003-desacoplamiento-eventos-y-auditoria.md)
 - **Grafo de dependencias:** [docs/dependency-graph.dot](docs/dependency-graph.dot) y [docs/dependency-graph-graphviz.svg](docs/dependency-graph-graphviz.svg)
+- **Vistas del Modelo C4 (C5):** [docs/c4/README.md](docs/c4/README.md) (fuentes Graphviz `.dot` y exportaciones `.svg` y `.png` de los 4 niveles)
 
 ### 5. Uso opcional con PostgreSQL
 

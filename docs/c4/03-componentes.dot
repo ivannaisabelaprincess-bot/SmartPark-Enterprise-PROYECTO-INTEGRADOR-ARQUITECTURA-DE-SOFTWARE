@@ -1,0 +1,37 @@
+digraph Componentes {
+  graph [bgcolor="#f6f8fc", fontname="Arial", fontsize=18, fontcolor="#17324d", labelloc=t, pad="0.35", nodesep=0.55, ranksep=0.85, splines=polyline];
+  node [shape=box, style="rounded,filled", fillcolor="#e1effa", color="#35678c", fontname="Arial", fontsize=11, fontcolor="#142d45", margin="0.2,0.13", penwidth=1.4];
+  edge [fontname="Arial", fontsize=10, color="#49647a", fontcolor="#29475f", arrowsize=0.8];
+  rankdir=LR;
+  label="C4 · Nivel 3: Componentes de la API SmartPark\nColaboración interna en Arquitectura Hexagonal (CU-01)";
+
+  cliente [label="Cliente HTTP\nNavegador / Postman / Vitest", fillcolor="#173f67", fontcolor="white"];
+
+  subgraph cluster_api {
+    label="Contenedor: API SmartPark (Node.js + TypeScript + Express 5)";
+    color="#6491ae";
+    style=rounded;
+    margin=20;
+
+    http [label="Adaptadores HTTP · Express\nsrc/adapters/in/http\nReservationController y rutas"];
+    bootstrap [label="Arranque y Composición\nsrc/main.ts · src/app.ts\nsrc/bootstrap/createReservationController.ts", fillcolor="#efdbff", color="#531dab", fontcolor="#22075e"];
+    usecases [label="Casos de Uso · Aplicación\nsrc/application/use-cases\nCreateReservation · ListReservations\nListAvailableSpots", fillcolor="#147c83", fontcolor="white"];
+    domain [label="Núcleo de Dominio (Puro)\nsrc/domain\nRegla R-01, tarifa pico,\nauditoría y Reserva_Realizada", fillcolor="#d9f7be", color="#389e0d", fontcolor="#135200"];
+    out_repo [label="Adaptadores de Persistencia\nsrc/adapters/out/memory y postgres\nInMemory* · Postgres* (FOR UPDATE)", fillcolor="#ffebce", color="#b46a18"];
+    out_sys [label="Adaptadores de Sistema y Eventos\nsrc/adapters/out/system y memory\nCryptoId · SystemClock · EventPublisher", fillcolor="#ffebce", color="#b46a18"];
+
+    { rank=same; http; bootstrap; }
+
+    http -> usecases [label="Invoca puertos\n(ports/in)"];
+    bootstrap -> http [label="Ensambla rutas\ny controlador", style=dashed];
+    bootstrap -> out_repo [label="Selecciona memory\no postgres", style=dashed];
+    usecases -> domain [label="Aplica reglas R-01,\ntarifa y auditoría"];
+    usecases -> out_repo [label="Persiste y consulta\n(ports/out)"];
+    usecases -> out_sys [label="Genera ID, hora\ny publica evento"];
+  }
+
+  pgdb [label="PostgreSQL\nContenedor · smartpark_db\nsedes, plazas, tarifas, reservas", shape=cylinder, fillcolor="#ffebce", color="#b46a18"];
+
+  cliente -> http [label="POST /api/reservations\nGET /api/parking-spots\nHTTP / JSON"];
+  out_repo -> pgdb [label="SQL transaccional\n(STORAGE_DRIVER=postgres)", style=dashed];
+}

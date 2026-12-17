@@ -1,0 +1,20 @@
+digraph Contexto {
+  graph [bgcolor="#f6f8fc", fontname="Arial", fontsize=18, fontcolor="#17324d", labelloc=t, pad="0.35", nodesep=0.55, ranksep=0.8, splines=polyline];
+  node [shape=box, style="rounded,filled", fillcolor="#e1effa", color="#35678c", fontname="Arial", fontsize=12, fontcolor="#142d45", margin="0.22,0.14", penwidth=1.4];
+  edge [fontname="Arial", fontsize=10, color="#49647a", fontcolor="#29475f", arrowsize=0.8];
+  rankdir=LR;
+  label="C4 · Nivel 1: Contexto del sistema\nSmartPark Enterprise — Gestión de Estacionamientos Multi-Sede";
+
+  conductor [label="Conductor\nPersona que busca disponibilidad\ny reserva espacios (CU-01)", fillcolor="#173f67", fontcolor="white"];
+  administrador [label="Operador / Administrador\nSupervisa ocupación y reservas\n(CU-04 en evolución)", fillcolor="#173f67", fontcolor="white"];
+
+  smartpark [label="SmartPark Enterprise\nSistema de reservas concurrentes sin traslapes (R-01),\ntarifa dinámica en franja pico y auditoría obligatoria", fillcolor="#147c83", fontcolor="white"];
+
+  barrera [label="Sistema de Control de Acceso\nSimulador de barrera física\n(Previsto · CU-02 / CU-03)", fillcolor="#eef3f8", color="#6491ae"];
+  rabbitmq [label="Broker de Mensajes · RabbitMQ\nMensajería asíncrona de eventos\n(Previsto · QA-03)", fillcolor="#eef3f8", color="#6491ae"];
+
+  conductor -> smartpark [label="Consulta plazas y crea reservas\nHTTP / JSON"];
+  administrador -> smartpark [label="Consulta reservas y disponibilidad\nHTTP / JSON"];
+  barrera -> smartpark [label="Valida check-in / check-out\n(Iteración 2)", style=dashed];
+  smartpark -> rabbitmq [label="Publica Reserva_Realizada\n(Iteración 2 · QA-03)", style=dashed];
+}
