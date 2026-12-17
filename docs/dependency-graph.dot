@@ -1,0 +1,103 @@
+strict digraph "dependency-cruiser output"{
+    rankdir="LR" splines="ortho" overlap="false" nodesep="0.16" ranksep="0.18" fontname="Helvetica-bold" fontsize="9" style="rounded,bold,filled" fillcolor="#ffffff" compound="true"
+    node [shape="box" style="rounded, filled" height="0.2" color="black" fillcolor="#ffffcc" fontcolor="black" fontname="Helvetica" fontsize="9"]
+    edge [arrowhead="normal" arrowsize="0.6" penwidth="2.0" color="#00000033" fontname="Helvetica" fontsize="9"]
+
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/adapters" {label="adapters" subgraph "cluster_src/adapters/in" {label="in" subgraph "cluster_src/adapters/in/http" {label="http" "src/adapters/in/http/ReservationController.ts" [label=<ReservationController.ts> tooltip="ReservationController.ts" URL="src/adapters/in/http/ReservationController.ts" fillcolor="#fff1b8" color="#d48806"] } } } }
+    "src/adapters/in/http/ReservationController.ts" -> "src/application/errors/InvalidCreateReservationInputError.ts"
+    "src/adapters/in/http/ReservationController.ts" -> "src/application/ports/in/CreateReservationPort.ts" [arrowhead="onormal" penwidth="1.0"]
+    "src/adapters/in/http/ReservationController.ts" -> "src/application/ports/in/ListAvailableSpotsPort.ts" [arrowhead="onormal" penwidth="1.0"]
+    "src/adapters/in/http/ReservationController.ts" -> "src/application/ports/in/ListReservationsPort.ts" [arrowhead="onormal" penwidth="1.0"]
+    "src/adapters/in/http/ReservationController.ts" -> "src/domain/parkingSpot.ts"
+    "src/adapters/in/http/ReservationController.ts" -> "src/domain/reservation.ts"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/adapters" {label="adapters" subgraph "cluster_src/adapters/in" {label="in" subgraph "cluster_src/adapters/in/http" {label="http" "src/adapters/in/http/parkingSpotRoutes.ts" [label=<parkingSpotRoutes.ts> tooltip="parkingSpotRoutes.ts" URL="src/adapters/in/http/parkingSpotRoutes.ts" fillcolor="#fff1b8" color="#d48806"] } } } }
+    "src/adapters/in/http/parkingSpotRoutes.ts" -> "src/adapters/in/http/ReservationController.ts"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/adapters" {label="adapters" subgraph "cluster_src/adapters/in" {label="in" subgraph "cluster_src/adapters/in/http" {label="http" "src/adapters/in/http/reservationRoutes.ts" [label=<reservationRoutes.ts> tooltip="reservationRoutes.ts" URL="src/adapters/in/http/reservationRoutes.ts" fillcolor="#fff1b8" color="#d48806"] } } } }
+    "src/adapters/in/http/reservationRoutes.ts" -> "src/adapters/in/http/ReservationController.ts"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/adapters" {label="adapters" subgraph "cluster_src/adapters/out" {label="out" subgraph "cluster_src/adapters/out/memory" {label="memory" "src/adapters/out/memory/InMemoryDomainEventPublisher.ts" [label=<InMemoryDomainEventPublisher.ts> tooltip="InMemoryDomainEventPublisher.ts" URL="src/adapters/out/memory/InMemoryDomainEventPublisher.ts" fillcolor="#ffd6e7" color="#c41d7f"] } } } }
+    "src/adapters/out/memory/InMemoryDomainEventPublisher.ts" -> "src/application/ports/out/DomainEventPublisherPort.ts" [arrowhead="onormal" penwidth="1.0"]
+    "src/adapters/out/memory/InMemoryDomainEventPublisher.ts" -> "src/domain/reservation.ts" [arrowhead="onormal" penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/adapters" {label="adapters" subgraph "cluster_src/adapters/out" {label="out" subgraph "cluster_src/adapters/out/memory" {label="memory" "src/adapters/out/memory/InMemoryParkingSpotRepository.ts" [label=<InMemoryParkingSpotRepository.ts> tooltip="InMemoryParkingSpotRepository.ts" URL="src/adapters/out/memory/InMemoryParkingSpotRepository.ts" fillcolor="#ffd6e7" color="#c41d7f"] } } } }
+    "src/adapters/out/memory/InMemoryParkingSpotRepository.ts" -> "src/application/ports/out/ParkingSpotRepositoryPort.ts" [arrowhead="onormal" penwidth="1.0"]
+    "src/adapters/out/memory/InMemoryParkingSpotRepository.ts" -> "src/domain/audit.ts"
+    "src/adapters/out/memory/InMemoryParkingSpotRepository.ts" -> "src/domain/parkingSpot.ts" [arrowhead="onormal" penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/adapters" {label="adapters" subgraph "cluster_src/adapters/out" {label="out" subgraph "cluster_src/adapters/out/memory" {label="memory" "src/adapters/out/memory/InMemoryReservationRepository.ts" [label=<InMemoryReservationRepository.ts> tooltip="InMemoryReservationRepository.ts" URL="src/adapters/out/memory/InMemoryReservationRepository.ts" fillcolor="#ffd6e7" color="#c41d7f"] } } } }
+    "src/adapters/out/memory/InMemoryReservationRepository.ts" -> "src/application/ports/out/ReservationRepositoryPort.ts" [arrowhead="onormal" penwidth="1.0"]
+    "src/adapters/out/memory/InMemoryReservationRepository.ts" -> "src/domain/reservation.ts"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/adapters" {label="adapters" subgraph "cluster_src/adapters/out" {label="out" subgraph "cluster_src/adapters/out/postgres" {label="postgres" "src/adapters/out/postgres/PostgresParkingSpotRepository.ts" [label=<PostgresParkingSpotRepository.ts> tooltip="PostgresParkingSpotRepository.ts" URL="src/adapters/out/postgres/PostgresParkingSpotRepository.ts" fillcolor="#ffd6e7" color="#c41d7f"] } } } }
+    "src/adapters/out/postgres/PostgresParkingSpotRepository.ts" -> "src/application/ports/out/ParkingSpotRepositoryPort.ts" [arrowhead="onormal" penwidth="1.0"]
+    "src/adapters/out/postgres/PostgresParkingSpotRepository.ts" -> "src/domain/parkingSpot.ts" [arrowhead="onormal" penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/adapters" {label="adapters" subgraph "cluster_src/adapters/out" {label="out" subgraph "cluster_src/adapters/out/postgres" {label="postgres" "src/adapters/out/postgres/PostgresReservationRepository.ts" [label=<PostgresReservationRepository.ts> tooltip="PostgresReservationRepository.ts" URL="src/adapters/out/postgres/PostgresReservationRepository.ts" fillcolor="#ffd6e7" color="#c41d7f"] } } } }
+    "src/adapters/out/postgres/PostgresReservationRepository.ts" -> "src/application/ports/out/ReservationRepositoryPort.ts" [arrowhead="onormal" penwidth="1.0"]
+    "src/adapters/out/postgres/PostgresReservationRepository.ts" -> "src/domain/parkingSpot.ts" [arrowhead="onormal" penwidth="1.0"]
+    "src/adapters/out/postgres/PostgresReservationRepository.ts" -> "src/domain/reservation.ts"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/adapters" {label="adapters" subgraph "cluster_src/adapters/out" {label="out" subgraph "cluster_src/adapters/out/postgres" {label="postgres" "src/adapters/out/postgres/db.ts" [label=<db.ts> tooltip="db.ts" URL="src/adapters/out/postgres/db.ts" fillcolor="#ffd6e7" color="#c41d7f"] } } } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/adapters" {label="adapters" subgraph "cluster_src/adapters/out" {label="out" subgraph "cluster_src/adapters/out/system" {label="system" "src/adapters/out/system/CryptoReservationIdGenerator.ts" [label=<CryptoReservationIdGenerator.ts> tooltip="CryptoReservationIdGenerator.ts" URL="src/adapters/out/system/CryptoReservationIdGenerator.ts" fillcolor="#ffd6e7" color="#c41d7f"] } } } }
+    "src/adapters/out/system/CryptoReservationIdGenerator.ts" -> "src/application/ports/out/ReservationIdGeneratorPort.ts" [arrowhead="onormal" penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/adapters" {label="adapters" subgraph "cluster_src/adapters/out" {label="out" subgraph "cluster_src/adapters/out/system" {label="system" "src/adapters/out/system/SystemClock.ts" [label=<SystemClock.ts> tooltip="SystemClock.ts" URL="src/adapters/out/system/SystemClock.ts" fillcolor="#ffd6e7" color="#c41d7f"] } } } }
+    "src/adapters/out/system/SystemClock.ts" -> "src/application/ports/out/ClockPort.ts" [arrowhead="onormal" penwidth="1.0"]
+    subgraph "cluster_src" {label="src" "src/app.ts" [label=<app.ts> tooltip="app.ts" URL="src/app.ts" fillcolor="#efdbff" color="#531dab"] }
+    "src/app.ts" -> "src/adapters/in/http/parkingSpotRoutes.ts"
+    "src/app.ts" -> "src/adapters/in/http/reservationRoutes.ts"
+    "src/app.ts" -> "src/bootstrap/createReservationController.ts"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/application" {label="application" subgraph "cluster_src/application/errors" {label="errors" "src/application/errors/InvalidCreateReservationInputError.ts" [label=<InvalidCreateReservationInputError.ts> tooltip="InvalidCreateReservationInputError.ts" URL="src/application/errors/InvalidCreateReservationInputError.ts" fillcolor="#bae7ff" color="#096dd9"] } } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/application" {label="application" subgraph "cluster_src/application/ports" {label="ports" subgraph "cluster_src/application/ports/in" {label="in" "src/application/ports/in/CreateReservationPort.ts" [label=<CreateReservationPort.ts> tooltip="CreateReservationPort.ts" URL="src/application/ports/in/CreateReservationPort.ts" fillcolor="#bae7ff" color="#096dd9"] } } } }
+    "src/application/ports/in/CreateReservationPort.ts" -> "src/domain/reservation.ts" [arrowhead="onormal" penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/application" {label="application" subgraph "cluster_src/application/ports" {label="ports" subgraph "cluster_src/application/ports/in" {label="in" "src/application/ports/in/ListAvailableSpotsPort.ts" [label=<ListAvailableSpotsPort.ts> tooltip="ListAvailableSpotsPort.ts" URL="src/application/ports/in/ListAvailableSpotsPort.ts" fillcolor="#bae7ff" color="#096dd9"] } } } }
+    "src/application/ports/in/ListAvailableSpotsPort.ts" -> "src/domain/parkingSpot.ts" [arrowhead="onormal" penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/application" {label="application" subgraph "cluster_src/application/ports" {label="ports" subgraph "cluster_src/application/ports/in" {label="in" "src/application/ports/in/ListReservationsPort.ts" [label=<ListReservationsPort.ts> tooltip="ListReservationsPort.ts" URL="src/application/ports/in/ListReservationsPort.ts" fillcolor="#bae7ff" color="#096dd9"] } } } }
+    "src/application/ports/in/ListReservationsPort.ts" -> "src/domain/reservation.ts" [arrowhead="onormal" penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/application" {label="application" subgraph "cluster_src/application/ports" {label="ports" subgraph "cluster_src/application/ports/out" {label="out" "src/application/ports/out/ClockPort.ts" [label=<ClockPort.ts> tooltip="ClockPort.ts" URL="src/application/ports/out/ClockPort.ts" fillcolor="#bae7ff" color="#096dd9"] } } } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/application" {label="application" subgraph "cluster_src/application/ports" {label="ports" subgraph "cluster_src/application/ports/out" {label="out" "src/application/ports/out/DomainEventPublisherPort.ts" [label=<DomainEventPublisherPort.ts> tooltip="DomainEventPublisherPort.ts" URL="src/application/ports/out/DomainEventPublisherPort.ts" fillcolor="#bae7ff" color="#096dd9"] } } } }
+    "src/application/ports/out/DomainEventPublisherPort.ts" -> "src/domain/reservation.ts" [arrowhead="onormal" penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/application" {label="application" subgraph "cluster_src/application/ports" {label="ports" subgraph "cluster_src/application/ports/out" {label="out" "src/application/ports/out/ParkingSpotRepositoryPort.ts" [label=<ParkingSpotRepositoryPort.ts> tooltip="ParkingSpotRepositoryPort.ts" URL="src/application/ports/out/ParkingSpotRepositoryPort.ts" fillcolor="#bae7ff" color="#096dd9"] } } } }
+    "src/application/ports/out/ParkingSpotRepositoryPort.ts" -> "src/domain/parkingSpot.ts" [arrowhead="onormal" penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/application" {label="application" subgraph "cluster_src/application/ports" {label="ports" subgraph "cluster_src/application/ports/out" {label="out" "src/application/ports/out/ReservationIdGeneratorPort.ts" [label=<ReservationIdGeneratorPort.ts> tooltip="ReservationIdGeneratorPort.ts" URL="src/application/ports/out/ReservationIdGeneratorPort.ts" fillcolor="#bae7ff" color="#096dd9"] } } } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/application" {label="application" subgraph "cluster_src/application/ports" {label="ports" subgraph "cluster_src/application/ports/out" {label="out" "src/application/ports/out/ReservationRepositoryPort.ts" [label=<ReservationRepositoryPort.ts> tooltip="ReservationRepositoryPort.ts" URL="src/application/ports/out/ReservationRepositoryPort.ts" fillcolor="#bae7ff" color="#096dd9"] } } } }
+    "src/application/ports/out/ReservationRepositoryPort.ts" -> "src/domain/reservation.ts" [arrowhead="onormal" penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/application" {label="application" subgraph "cluster_src/application/use-cases" {label="use-cases" "src/application/use-cases/CreateReservationUseCase.ts" [label=<CreateReservationUseCase.ts> tooltip="CreateReservationUseCase.ts" URL="src/application/use-cases/CreateReservationUseCase.ts" fillcolor="#bae7ff" color="#096dd9"] } } }
+    "src/application/use-cases/CreateReservationUseCase.ts" -> "src/domain/parkingSpot.ts"
+    "src/application/use-cases/CreateReservationUseCase.ts" -> "src/domain/reservation.ts"
+    "src/application/use-cases/CreateReservationUseCase.ts" -> "src/application/errors/InvalidCreateReservationInputError.ts"
+    "src/application/use-cases/CreateReservationUseCase.ts" -> "src/application/ports/in/CreateReservationPort.ts" [arrowhead="onormal" penwidth="1.0"]
+    "src/application/use-cases/CreateReservationUseCase.ts" -> "src/application/ports/out/ClockPort.ts" [arrowhead="onormal" penwidth="1.0"]
+    "src/application/use-cases/CreateReservationUseCase.ts" -> "src/application/ports/out/DomainEventPublisherPort.ts" [arrowhead="onormal" penwidth="1.0"]
+    "src/application/use-cases/CreateReservationUseCase.ts" -> "src/application/ports/out/ParkingSpotRepositoryPort.ts" [arrowhead="onormal" penwidth="1.0"]
+    "src/application/use-cases/CreateReservationUseCase.ts" -> "src/application/ports/out/ReservationIdGeneratorPort.ts" [arrowhead="onormal" penwidth="1.0"]
+    "src/application/use-cases/CreateReservationUseCase.ts" -> "src/application/ports/out/ReservationRepositoryPort.ts" [arrowhead="onormal" penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/application" {label="application" subgraph "cluster_src/application/use-cases" {label="use-cases" "src/application/use-cases/ListAvailableSpotsUseCase.ts" [label=<ListAvailableSpotsUseCase.ts> tooltip="ListAvailableSpotsUseCase.ts" URL="src/application/use-cases/ListAvailableSpotsUseCase.ts" fillcolor="#bae7ff" color="#096dd9"] } } }
+    "src/application/use-cases/ListAvailableSpotsUseCase.ts" -> "src/domain/parkingSpot.ts" [arrowhead="onormal" penwidth="1.0"]
+    "src/application/use-cases/ListAvailableSpotsUseCase.ts" -> "src/domain/reservation.ts"
+    "src/application/use-cases/ListAvailableSpotsUseCase.ts" -> "src/application/errors/InvalidCreateReservationInputError.ts"
+    "src/application/use-cases/ListAvailableSpotsUseCase.ts" -> "src/application/ports/in/ListAvailableSpotsPort.ts" [arrowhead="onormal" penwidth="1.0"]
+    "src/application/use-cases/ListAvailableSpotsUseCase.ts" -> "src/application/ports/out/ParkingSpotRepositoryPort.ts" [arrowhead="onormal" penwidth="1.0"]
+    "src/application/use-cases/ListAvailableSpotsUseCase.ts" -> "src/application/ports/out/ReservationRepositoryPort.ts" [arrowhead="onormal" penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/application" {label="application" subgraph "cluster_src/application/use-cases" {label="use-cases" "src/application/use-cases/ListReservationsUseCase.ts" [label=<ListReservationsUseCase.ts> tooltip="ListReservationsUseCase.ts" URL="src/application/use-cases/ListReservationsUseCase.ts" fillcolor="#bae7ff" color="#096dd9"] } } }
+    "src/application/use-cases/ListReservationsUseCase.ts" -> "src/domain/reservation.ts" [arrowhead="onormal" penwidth="1.0"]
+    "src/application/use-cases/ListReservationsUseCase.ts" -> "src/application/errors/InvalidCreateReservationInputError.ts"
+    "src/application/use-cases/ListReservationsUseCase.ts" -> "src/application/ports/in/ListReservationsPort.ts" [arrowhead="onormal" penwidth="1.0"]
+    "src/application/use-cases/ListReservationsUseCase.ts" -> "src/application/ports/out/ReservationRepositoryPort.ts" [arrowhead="onormal" penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/bootstrap" {label="bootstrap" "src/bootstrap/createReservationController.ts" [label=<createReservationController.ts> tooltip="createReservationController.ts" URL="src/bootstrap/createReservationController.ts" fillcolor="#efdbff" color="#531dab"] } }
+    "src/bootstrap/createReservationController.ts" -> "src/adapters/in/http/ReservationController.ts"
+    "src/bootstrap/createReservationController.ts" -> "src/adapters/out/memory/InMemoryDomainEventPublisher.ts"
+    "src/bootstrap/createReservationController.ts" -> "src/adapters/out/memory/InMemoryParkingSpotRepository.ts"
+    "src/bootstrap/createReservationController.ts" -> "src/adapters/out/memory/InMemoryReservationRepository.ts"
+    "src/bootstrap/createReservationController.ts" -> "src/adapters/out/postgres/db.ts"
+    "src/bootstrap/createReservationController.ts" -> "src/adapters/out/postgres/PostgresParkingSpotRepository.ts"
+    "src/bootstrap/createReservationController.ts" -> "src/adapters/out/postgres/PostgresReservationRepository.ts"
+    "src/bootstrap/createReservationController.ts" -> "src/adapters/out/system/CryptoReservationIdGenerator.ts"
+    "src/bootstrap/createReservationController.ts" -> "src/adapters/out/system/SystemClock.ts"
+    "src/bootstrap/createReservationController.ts" -> "src/application/ports/out/ParkingSpotRepositoryPort.ts" [arrowhead="onormal" penwidth="1.0"]
+    "src/bootstrap/createReservationController.ts" -> "src/application/ports/out/ReservationRepositoryPort.ts" [arrowhead="onormal" penwidth="1.0"]
+    "src/bootstrap/createReservationController.ts" -> "src/application/use-cases/CreateReservationUseCase.ts"
+    "src/bootstrap/createReservationController.ts" -> "src/application/use-cases/ListAvailableSpotsUseCase.ts"
+    "src/bootstrap/createReservationController.ts" -> "src/application/use-cases/ListReservationsUseCase.ts"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/domain" {label="domain" "src/domain/audit.ts" [label=<audit.ts> tooltip="audit.ts" URL="src/domain/audit.ts" fillcolor="#d9f7be" color="#389e0d"] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/domain" {label="domain" "src/domain/parkingSpot.ts" [label=<parkingSpot.ts> tooltip="parkingSpot.ts" URL="src/domain/parkingSpot.ts" fillcolor="#d9f7be" color="#389e0d"] } }
+    "src/domain/parkingSpot.ts" -> "src/domain/audit.ts" [arrowhead="onormal" penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/domain" {label="domain" "src/domain/reservation.ts" [label=<reservation.ts> tooltip="reservation.ts" URL="src/domain/reservation.ts" fillcolor="#d9f7be" color="#389e0d"] } }
+    "src/domain/reservation.ts" -> "src/domain/audit.ts"
+    "src/domain/reservation.ts" -> "src/domain/parkingSpot.ts"
+    subgraph "cluster_src" {label="src" "src/main.ts" [label=<main.ts> tooltip="main.ts" URL="src/main.ts" fillcolor="#efdbff" color="#531dab"] }
+    "src/main.ts" -> "src/app.ts"
+}
