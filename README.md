@@ -86,13 +86,24 @@ Servidor disponible en `http://localhost:3000`.
 ### 3. Scripts disponibles
 
 ```bash
-npm run typecheck   # Verifica tipos TypeScript
-npm run build       # Compila a dist/
-npm start           # Ejecuta dist/main.js
-npm test            # Ejecuta pruebas unitarias e integración (Vitest)
+npm run typecheck          # Verifica tipos TypeScript
+npm run build              # Compila a dist/
+npm start                  # Ejecuta dist/main.js
+npm test                   # Ejecuta pruebas unitarias e integración (Vitest)
+npm run architecture:check # Verifica reglas hexagonales con dependency-cruiser
+npm run architecture:graph # Genera docs/dependency-graph.dot
 ```
 
-### 4. Uso opcional con PostgreSQL
+### 4. Documentación arquitectónica (Criterio 3 · RdA 2)
+
+- **Iteración ADD 1:** [docs/add/iteracion-1.md](docs/add/iteracion-1.md)
+- **Registros de Decisión Arquitectónica (ADR):**
+  - [ADR-001: Adopción de Arquitectura Hexagonal](docs/adr/ADR-001-adopcion-arquitectura-hexagonal.md)
+  - [ADR-002: Estrategia de concurrencia en reservas](docs/adr/ADR-002-estrategia-concurrencia-reservas.md)
+  - [ADR-003: Desacoplamiento de eventos y auditoría obligatoria](docs/adr/ADR-003-desacoplamiento-eventos-y-auditoria.md)
+- **Grafo de dependencias:** [docs/dependency-graph.dot](docs/dependency-graph.dot) y [docs/dependency-graph-graphviz.svg](docs/dependency-graph-graphviz.svg)
+
+### 5. Uso opcional con PostgreSQL
 
 1. Copia `.env.example` a `.env`, cambia `STORAGE_DRIVER=postgres` y ajusta tus credenciales.
 2. Crea la base y ejecuta `src/adapters/out/postgres/schema.sql`.
